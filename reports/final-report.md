@@ -132,13 +132,19 @@ Broader evaluation, more robust claim-level evidence alignment and wider license
 
 ## Research Paper Selection
 
-Multi-Turn Agentic Scientific Literature Search via Workflow Induction (PaperPilot) — Jisen Li, Bingxuan Li, Nanyi Jiang, Xuying Ning, Xiyao Wang, Yifan Shen, Heng Wang, Yuqing Jian, Xiaoxia Wu, Ben Athiwaratkun, Pan Lu, Jiaxuan You and Bingxin Zhao. Original public release: 1 July 2026 (arXiv v1). https://arxiv.org/abs/2607.00597
+PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution — Lang Cao and Hanbing Liu. Original public release: 26 November 2026 (arXiv v1). https://arxiv.org/abs/2611.36134
 
-This paper directly studies AI agents for scientific literature search. PaperPilot builds an editable DAG workflow from an anchor paper and a user query. The workflow can use keyword search, citation expansion, filtering, scoring, reranking and evidence extraction. User feedback can clarify the request and modify the workflow.
+The paper introduces PSE, a controlled evaluation framework that separates long-horizon tool use into planning, tool selection, and tool execution. The researchers replace one component at a time with a weaker LLM while keeping the other two fixed, then measure final task success.
 
-The paper evaluates single-turn and multi-turn search across five search directions. In the multi-turn comparison, PaperPilot-9B improves over the base Qwen3.5-9B toolset agent: Hit@5 rises from 58.0 to 77.0, MRR from 47.5 to 59.4, and nDCG@10 from 26.8 to 32.5. Workflow execution errors fall from 9.5% to 0%. Figure 2 (PDF page 4) will be explained in the presentation.
+This paper was selected because the AI Research Assistant also uses a multi-step tool workflow: it creates a research plan, selects tools such as search_papers and get_paper_details, validates their arguments, executes them, and uses the results to decide the next action. PSE provides a useful framework for explaining these responsibilities. It is an evaluation framework, not a new language model. The project does not reproduce the PSE experiment or use separate models for the three components.
 
-The paper was selected because it is directly related to the project's scientific paper search workflow. It is an arXiv preprint; peer-reviewed publication has not been confirmed, and instructor approval remains pending. The project does not reproduce the paper's experiments or integrate the PaperPilot model.
+Figure 1 (PDF page 1) shows the cycle: planning decides whether to search, execute, or finish; selection chooses an API; execution prepares its arguments; the tool returns an observation; and the agent uses the result to plan the next step.
+
+The paper evaluates the framework on AutomationBench: 600 simulated tasks across six business domains, one run per task, and a maximum of 50 logical turns. The main metric is Pass@1. Table 1 reports 33% for the control model, 19% when planning is weakened, 26% when selection is weakened, and 23% when execution is weakened. The largest decline occurs when planning is weakened.
+
+Data-quality note: Section 4.2 reports a different baseline and planning score (29% and 15%), while Table 1 reports 33% and 19%. The presentation uses the Table 1 values and identifies the inconsistency rather than combining the two sets.
+
+The paper's limitations include the use of six simulated business domains, one run per task, a limited set of models, and the internal numerical inconsistency. It is an arXiv preprint; peer-reviewed publication has not been confirmed, and instructor approval remains subject to course requirements.
 ## Setup and Reproduction
 
 1. Open `src/AI_Research_Assistant_Week17.ipynb` in Google Colab.
