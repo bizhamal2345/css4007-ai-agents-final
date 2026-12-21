@@ -132,23 +132,13 @@ Broader evaluation, more robust claim-level evidence alignment and wider license
 
 ## Research Paper Selection
 
-**PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution**
+Multi-Turn Agentic Scientific Literature Search via Workflow Induction (PaperPilot) — Jisen Li, Bingxuan Li, Nanyi Jiang, Xuying Ning, Xiyao Wang, Yifan Shen, Heng Wang, Yuqing Jian, Xiaoxia Wu, Ben Athiwaratkun, Pan Lu, Jiaxuan You and Bingxin Zhao. Original public release: 1 July 2026 (arXiv v1). https://arxiv.org/abs/2607.00597
 
-- **Authors:** Lang Cao and Hanbing Liu.
-- **Source:** arXiv preprint.
-- **Date:** 26 November 2026.
-- **Link:** https://arxiv.org/abs/2611.36134
+This paper directly studies AI agents for scientific literature search. PaperPilot builds an editable DAG workflow from an anchor paper and a user query. The workflow can use keyword search, citation expansion, filtering, scoring, reranking and evidence extraction. User feedback can clarify the request and modify the workflow.
 
-This paper is relevant to planning, selection and execution in the project.
+The paper evaluates single-turn and multi-turn search across five search directions. In the multi-turn comparison, PaperPilot-9B improves over the base Qwen3.5-9B toolset agent: Hit@5 rises from 58.0 to 77.0, MRR from 47.5 to 59.4, and nDCG@10 from 26.8 to 32.5. Workflow execution errors fall from 9.5% to 0%. Figure 2 (PDF page 4) will be explained in the presentation.
 
-The original arXiv abstract and submission record were checked on 19 December 2026, confirming the title, authors and original release date.
-
-The abstract reports that replacing the planning component with a weaker model caused the largest overall drop in task success in the authors' controlled evaluation, and that domain-specific instructions improved performance.
-
-Full-text experimental tables were not available for this check; verify exact figures before the defense and obtain instructor approval.
-
-The project does not reproduce the paper's experiments.
-
+The paper was selected because it is directly related to the project's scientific paper search workflow. It is an arXiv preprint; peer-reviewed publication has not been confirmed, and instructor approval remains pending. The project does not reproduce the paper's experiments or integrate the PaperPilot model.
 ## Setup and Reproduction
 
 1. Open `src/AI_Research_Assistant_Week17.ipynb` in Google Colab.
