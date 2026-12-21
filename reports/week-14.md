@@ -10,7 +10,7 @@ The Week 14 milestone extends the AI Research Assistant Agent (Level A) with an 
 - Added JSON state persistence and execution tracing.
 - Ran the previous and new automated tests in Google Colab.
 - Demonstrated an end-to-end workflow using the live OpenAI and OpenAlex APIs.
-- Recorded a proposed research paper in the separate paper selection material for instructor review.
+- Selected a recent scientific paper about agent-based scientific literature search for the separate A-Level research-paper requirement.
 The Week 14 milestone was verified in the supplied Colab notebook on December 18, 2026. This report describes the milestone and does not assert that the work was committed during the original November 30–December 6 reporting window.
 ### Important Commits
 - Commit hash: Pending — insert the actual GitHub commit hash after uploading the notebook.
@@ -42,7 +42,7 @@ Observed execution:
 3. Round 3: get_paper_details retrieved details.
 4. Round 4: get_paper_details retrieved details.
 5. The agent produced the final structured review.
-### Results:
+Results:
 - Status: completed.
 - Model rounds: 5.
 - Tool calls: 4.
@@ -61,7 +61,7 @@ The live run completed without recorded tool errors. However, the notebook displ
 The live review relied on abstracts and metadata rather than full PDF text. PDF extraction was tested automatically but was not selected by the model in the recorded live run. The supported PDF scope is currently restricted to direct arXiv HTTPS PDF links obtained from retrieved metadata.
 
 Adaptation was demonstrated in a controlled test, but no adaptation was needed during the successful live run.
-Solutions
+### Solutions
 The workflow uses a structured research state and validates tool requests before execution. It checks whether the required number of retrieved, detailed and compared papers is represented in the final review before allowing a completed status. It saves the research state to a local JSON file and checks that the file exists.
 
 Conditional adaptation and bounded execution were implemented and tested using simulated scenarios. PDF access is restricted by URL and document size, page and text limits. The deprecated fitz import can be replaced with import pymupdf in the next revision.
@@ -77,3 +77,18 @@ During the Week 15 milestone, I plan to:
 - Explain why the read-only research tools do not require approval for external modifications.
 - Improve PDF import compatibility and document remaining evidence limitations.
 Expected deliverable: reliability and guardrail test results.
+### AI Assistance
+ChatGPT assisted with notebook implementation, test design and report drafting. The notebook was executed in Google Colab, and the results above are based on the saved notebook outputs.
+### A-Level Research Paper Selection
+The selected paper is Multi-Turn Agentic Scientific Literature Search via Workflow Induction, which introduces the PaperPilot system.
+- Authors: Jisen Li, Bingxuan Li, Nanyi Jiang, Xuying Ning, Xiyao Wang, Yifan Shen, Heng Wang, Yuqing Jian, Xiaoxia Wu, Ben Athiwaratkun, Pan Lu, Jiaxuan You and Bingxin Zhao.
+- Original public release: 1 July 2026 (arXiv v1).
+- Link: https://arxiv.org/abs/2607.00597
+- PDF: https://arxiv.org/pdf/2607.00597
+The paper is directly relevant to the AI Research Assistant because it studies an AI agent that searches scientific papers, asks for clarification, and changes its search workflow using user feedback. Its main technical contribution is an editable search workflow represented as a directed acyclic graph (DAG). The workflow can use keyword search, citation expansion, filtering, scoring, reranking and evidence extraction.
+
+For the presentation, Figure 2 (PDF page 4) will be explained. It shows how PaperPilot builds a search workflow from an anchor paper and a user query, executes the search, receives feedback, edits the workflow and returns ranked papers with evidence.
+
+The paper's multi-turn evaluation reports that PaperPilot-9B improves Hit@5 from 58.0 to 77.0, MRR from 47.5 to 59.4, and nDCG@10 from 26.8 to 32.5 compared with the base Qwen3.5-9B toolset agent. Workflow execution errors decrease from 9.5% to 0%.
+
+This selection replaces the earlier PSE paper selection because PaperPilot focuses directly on scientific literature search. It is a separate research-paper requirement and was not integrated into the Week 14 code. The paper is an arXiv preprint; peer-reviewed publication has not been confirmed. Instructor approval is still required.
