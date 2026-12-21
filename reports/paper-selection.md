@@ -1,40 +1,68 @@
 # Research Paper Selection — Semester Week 14 (A level)
 
-### Title
-Multi-Turn Agentic Scientific Literature Search via Workflow Induction
+### Selected paper
+PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution
 
-The system introduced in the paper is called PaperPilot.
-### Authors
-Jisen Li, Bingxuan Li, Nanyi Jiang, Xuying Ning, Xiyao Wang, Yifan Shen, Heng Wang, Yuqing Jian, Xiaoxia Wu, Ben Athiwaratkun, Pan Lu, Jiaxuan You, and Bingxin Zhao.
-Original Public Release Date
-1 July 2026 — arXiv version 1. The paper was revised on 3 July 2026.
+Authors: Lang Cao and Hanbing Liu
+Original public release: 26 November 2026 (arXiv v1)
+Subject: Computer Science — Artificial Intelligence
+arXiv: https://arxiv.org/abs/2611.36134
+PDF: https://arxiv.org/pdf/2611.36134
+Why I selected this paper
+I selected this paper because my project is also an AI agent that uses tools to complete a multi-step task. My AI Research Assistant creates a research plan, selects tools such as search_papers and get_paper_details, executes them, and uses the results to decide what to do next.
 
-The original public release date is within the required period: 22 June–22 December 2026.
-### Paper Link
-- Abstract: https://arxiv.org/abs/2607.00597
-- PDF: https://arxiv.org/pdf/2607.00597
-### Relevance and Technical Contribution
-This paper is directly related to the AI Research Assistant Agent project because it studies how an AI agent can search scientific literature and adapt its search when the user's needs become clearer.
+The paper studies the same important parts of an agent: planning, tool selection, and tool execution. It helps me understand why each part matters and why a good plan can affect the whole task.
+### Problem addressed
+AI agents often need many tool calls to complete a long task. A mistake in an early step can affect later steps. Earlier evaluations often measured the final success of an agent or tested separate skills, but did not clearly show how weakening one component affects the complete task.
+### Main contribution
+The authors introduce PSE, a controlled evaluation framework. PSE separates the agent workflow into three parts:
+1. Planning: decide whether to search for a tool, execute an available tool, or finish the task.
+2. Selection: choose the correct API from the available tool list.
+3. Execution: prepare the arguments that the selected API needs.
+The researchers use a strong model for all three parts, then replace only one part at a time with a weaker model. The other two parts stay the same. This makes it possible to compare the effect of each component on final task success.
 
-The authors introduce PaperPilot, a multi-turn scientific literature search agent. Instead of using the same fixed search steps for every request, PaperPilot creates an editable workflow. The workflow is represented as a directed acyclic graph (DAG). It can include keyword search, citation expansion, filtering, scoring, reranking, and evidence extraction.
+PSE is an evaluation framework, not a new language model.
+Figure to explain
+Figure 1 — PSE decomposition of long-horizon tool use (PDF page 1).
 
-The user can answer clarification questions or give feedback. The agent then changes the search workflow and runs it again. The authors train PaperPilot using workflow imitation and preference optimization.
+The figure shows a repeated cycle:
+- The planner decides the next step.
+- The selector chooses an API.
+- The executor prepares the API arguments.
+- The tool runs and returns an observation.
+- The agent uses that observation to plan the next step.
+The planner can also search for more tools or finish the task. This cycle continues until the task is complete.
+### Evaluation method
+The paper uses AutomationBench:
+- 6 simulated business domains: Sales, Marketing, Operations, Support, Finance, and HR.
+- 100 tasks in each domain, for 600 tasks in total.
+- One run per task.
+- A maximum of 50 logical agent turns.
+- Main metric: Pass@1, the share of tasks that pass all final checks after one run.
+The control uses Claude-Opus-5.5 for planning, selection, and execution. The researchers then replace one component at a time with Claude-Haiku-5.5.
+### Main results
+The values below are copied from Table 1 of the paper:
+Configuration	Overall Pass@1
+Claude-Opus-5.5 in all three parts	33%
+Weaker planning component	19%
+Weaker selection component	26%
+Weaker execution component	23%
+The largest decrease occurs when planning is weakened. This supports the authors' conclusion that planning is an important bottleneck in the tested tasks. The paper also reports that adding domain-specific instructions and a prepared tool library improves performance.
 
-This is relevant to my project because my AI Research Assistant also creates a research plan, searches scientific papers through OpenAlex, retrieves paper details, compares papers, and creates a literature review. PaperPilot provides a useful research direction for a future improvement: asking users to clarify their needs and adapting the search workflow.
-Figure, Algorithm, or Experiment to Explain
-Figure 2 — Overview of PaperPilot (PDF page 4).
-
-The figure shows the main workflow:
-1. The user provides an anchor paper and a search query.
-2. PaperPilot creates a DAG of search operators.
-3. The agent executes the workflow to find and rank papers.
-4. The user gives feedback or answers a clarification question.
-5. PaperPilot edits the workflow and repeats the search.
-6. The system returns ranked papers with evidence.
-A DAG is a map of steps: each box is an operation, and arrows show how information moves between operations.
-
-The paper also evaluates PaperPilot-9B against a base Qwen3.5-9B toolset agent. In multi-turn search, Hit@5 improves from 58.0 to 77.0, MRR from 47.5 to 59.4, and nDCG@10 from 26.8 to 32.5. Workflow execution errors decrease from 9.5% to 0%.
-### Eligibility and Status
-The paper is an arXiv preprint. Its original public release date meets the course date requirement. A peer-reviewed publication has not been confirmed. Final acceptance of the selection is subject to instructor approval.
-
-This paper is selected for the separate A-Level research-paper requirement. It is not part of the code or runtime implementation of the AI Research Assistant.
+Important data note: Section 4.2 gives a different baseline and planning result (29% and 15%), while Table 1 reports 33% and 19%. The presentation uses the Table 1 values and clearly notes this inconsistency instead of mixing the two sets of numbers.
+Limitations
+- The benchmark covers six simulated business domains, not every real-world task.
+- Each task is run once, so the study does not show variation across repeated runs.
+- The evaluation uses a limited set of model versions.
+- The paper contains an inconsistency between Table 1 and the results discussion.
+- The paper is an arXiv preprint; peer-reviewed publication is not confirmed.
+Connection to my project
+My AI Research Assistant follows a similar tool-use cycle:
+- It creates a research plan.
+- It selects a search or paper-detail tool.
+- It validates the arguments and executes the tool.
+- It uses the returned paper information to decide the next step.
+- It stops when it has enough information to create the literature review.
+The PSE paper is useful for explaining this architecture. My project does not reproduce the PSE experiment and does not use separate models for planning, selection, and execution.
+### Status
+Selected for the CSS 4007 A-Level research-paper presentation. Final acceptance is subject to the instructor's requirements.
