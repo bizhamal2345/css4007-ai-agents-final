@@ -10,7 +10,7 @@ The Week 14 milestone extends the AI Research Assistant Agent (Level A) with an 
 - Added JSON state persistence and execution tracing.
 - Ran the previous and new automated tests in Google Colab.
 - Demonstrated an end-to-end workflow using the live OpenAI and OpenAlex APIs.
-- Selected a recent scientific paper about agent-based scientific literature search for the separate A-Level research-paper requirement.
+- Selected the PSE research paper about planning, tool selection, and tool execution for the separate A-Level research-paper requirement.
 The Week 14 milestone was verified in the supplied Colab notebook on December 18, 2026. This report describes the milestone and does not assert that the work was committed during the original November 30–December 6 reporting window.
 ### Important Commits
 - Commit hash: Pending — insert the actual GitHub commit hash after uploading the notebook.
@@ -36,13 +36,13 @@ Research topic: adaptive learning in mathematics education.
 
 Requested number of papers: 2.
 
-Observed execution:
+### Observed execution:
 1. Round 1: search_papers returned 5 papers.
 2. Round 2: compare_papers returned comparison data.
 3. Round 3: get_paper_details retrieved details.
 4. Round 4: get_paper_details retrieved details.
 5. The agent produced the final structured review.
-Results:
+### Results:
 - Status: completed.
 - Model rounds: 5.
 - Tool calls: 4.
@@ -77,18 +77,21 @@ During the Week 15 milestone, I plan to:
 - Explain why the read-only research tools do not require approval for external modifications.
 - Improve PDF import compatibility and document remaining evidence limitations.
 Expected deliverable: reliability and guardrail test results.
-### AI Assistance
+AI Assistance
 ChatGPT assisted with notebook implementation, test design and report drafting. The notebook was executed in Google Colab, and the results above are based on the saved notebook outputs.
 ### A-Level Research Paper Selection
-The selected paper is Multi-Turn Agentic Scientific Literature Search via Workflow Induction, which introduces the PaperPilot system.
-- Authors: Jisen Li, Bingxuan Li, Nanyi Jiang, Xuying Ning, Xiyao Wang, Yifan Shen, Heng Wang, Yuqing Jian, Xiaoxia Wu, Ben Athiwaratkun, Pan Lu, Jiaxuan You and Bingxin Zhao.
-- Original public release: 1 July 2026 (arXiv v1).
-- Link: https://arxiv.org/abs/2607.00597
-- PDF: https://arxiv.org/pdf/2607.00597
-The paper is directly relevant to the AI Research Assistant because it studies an AI agent that searches scientific papers, asks for clarification, and changes its search workflow using user feedback. Its main technical contribution is an editable search workflow represented as a directed acyclic graph (DAG). The workflow can use keyword search, citation expansion, filtering, scoring, reranking and evidence extraction.
+The selected paper is PSE: Analyzing Long-Horizon LLM Agents by Decomposing Tool Use into Planning, Selection, and Execution by Lang Cao and Hanbing Liu.
+- Original public release: 26 November 2026 (arXiv v1).
+- Paper: https://arxiv.org/abs/2611.36134
+- PDF: https://arxiv.org/pdf/2611.36134
+The paper introduces PSE, a controlled evaluation framework that separates tool use into planning, tool selection, and tool execution. The authors replace one component at a time with a weaker language model while keeping the other two components fixed. They then measure the effect on final task success.
 
-For the presentation, Figure 2 (PDF page 4) will be explained. It shows how PaperPilot builds a search workflow from an anchor paper and a user query, executes the search, receives feedback, edits the workflow and returns ranked papers with evidence.
+This paper is relevant to the AI Research Assistant because the project also plans a research workflow, selects tools such as search_papers and get_paper_details, executes them, and uses the returned information to decide the next step. PSE helps explain why these responsibilities should be considered separately. It is an evaluation framework, not a new LLM, and it was not integrated into the project's code.
 
-The paper's multi-turn evaluation reports that PaperPilot-9B improves Hit@5 from 58.0 to 77.0, MRR from 47.5 to 59.4, and nDCG@10 from 26.8 to 32.5 compared with the base Qwen3.5-9B toolset agent. Workflow execution errors decrease from 9.5% to 0%.
+Figure for the presentation: Figure 1 (PDF page 1), which shows the repeated cycle of planning, selecting a tool, preparing its arguments, observing the result, and planning the next action.
 
-This selection replaces the earlier PSE paper selection because PaperPilot focuses directly on scientific literature search. It is a separate research-paper requirement and was not integrated into the Week 14 code. The paper is an arXiv preprint; peer-reviewed publication has not been confirmed. Instructor approval is still required.
+Evaluation: AutomationBench contains 600 simulated tasks across six business domains. The study uses one run per task and a maximum of 50 turns. The main metric is Pass@1.
+
+Results from Table 1: the control model achieved 33% Pass@1; replacing planning with a weaker model reduced it to 19%; replacing selection gave 26%; replacing execution gave 23%. The paper's Section 4.2 reports a different baseline and planning score (29% and 15%). The presentation uses Table 1 and identifies this internal inconsistency as a limitation.
+
+The paper is an arXiv preprint. Peer-reviewed publication has not been confirmed, and final acceptance remains subject to instructor requirements.
